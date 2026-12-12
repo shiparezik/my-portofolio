@@ -41,6 +41,7 @@ const projects: Project[] = [
     imageWidth: 1440,
     imageHeight: 900,
     repo: `${GITHUB}/Kursy-Lodz`,
+    live: 'https://kursy-lodz.vercel.app',
     stack: ['Next.js', 'TypeScript', 'MapLibre GL', 'GTFS-Realtime'],
     accent: '#f87171',
     frame: 'browser',
