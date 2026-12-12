@@ -128,7 +128,7 @@
     "items": {
       "plansal": {
         "type": "Full-stack · школьное приложение",
-        "frame": "Plan Sal — расписание кабинета",
+        "frame": "Plan Sal — Кабинет 101",
         "alt": "Недельное расписание кабинета в Plan Sal",
         "desc": "Расписание школьных кабинетов в два этапа: React-приложение с localStorage, затем API на Node.js с SQLite, проверкой конфликтов, QR-кодами и тестами API."
       },

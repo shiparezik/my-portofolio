@@ -128,7 +128,7 @@
     "items": {
       "plansal": {
         "type": "Full-stack · aplikacja szkolna",
-        "frame": "Plan Sal — plan sali",
+        "frame": "Plan Sal — Sala 101",
         "alt": "Tygodniowy plan sali w Plan Sal",
         "desc": "Plan sal lekcyjnych w dwóch etapach: aplikacja React z localStorage, a potem API Node.js z SQLite, kontrolą konfliktów, kodami QR i testami API."
       },

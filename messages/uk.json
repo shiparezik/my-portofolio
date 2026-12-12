@@ -128,7 +128,7 @@
     "items": {
       "plansal": {
         "type": "Full-stack · шкільний застосунок",
-        "frame": "Plan Sal — розклад аудиторії",
+        "frame": "Plan Sal — Аудиторія 101",
         "alt": "Тижневий розклад аудиторії в Plan Sal",
         "desc": "Розклад шкільних аудиторій у два етапи: React-застосунок із localStorage, а потім API на Node.js із SQLite, перевіркою конфліктів, QR-кодами та тестами API."
       },

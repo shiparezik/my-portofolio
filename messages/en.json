@@ -128,7 +128,7 @@
     "items": {
       "plansal": {
         "type": "Full-stack · school app",
-        "frame": "Plan Sal — classroom timetable",
+        "frame": "Plan Sal — Room 101",
         "alt": "Plan Sal weekly timetable for a classroom",
         "desc": "Classroom timetables in two stages: a React app with localStorage, then a Node.js API with SQLite, conflict checks, QR codes and API tests."
       },
