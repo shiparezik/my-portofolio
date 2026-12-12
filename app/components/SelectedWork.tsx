@@ -7,12 +7,14 @@ import { motion } from 'framer-motion';
 type Translate = (key: string) => string;
 
 type Project = {
-  key: 'plansal' | 'csvaudit' | 'assetdesk';
+  key: 'kursylodz' | 'plansal' | 'csvaudit' | 'assetdesk';
   title: string;
   image: string;
   imageWidth: number;
   imageHeight: number;
   repo: string;
+  /** Live demo, when the project has one. */
+  live?: string;
   stack: string[];
   accent: string;
   /** Chrome of the preview frame: web apps get a browser bar, desktop/CLI a window bar. */
@@ -32,6 +34,17 @@ const featured = {
 };
 
 const projects: Project[] = [
+  {
+    key: 'kursylodz',
+    title: 'Kursy Łódź',
+    image: '/work/kursy-lodz.png',
+    imageWidth: 1440,
+    imageHeight: 900,
+    repo: `${GITHUB}/Kursy-Lodz`,
+    stack: ['Next.js', 'TypeScript', 'MapLibre GL', 'GTFS-Realtime'],
+    accent: '#f87171',
+    frame: 'browser',
+  },
   {
     key: 'plansal',
     title: 'Plan Sal',
@@ -227,7 +240,7 @@ export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: 
         </motion.article>
 
         {/* More work */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {projects.map((project, index) => (
             <motion.article
               key={project.key}
@@ -235,10 +248,10 @@ export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: 
               className="group flex flex-col overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0c0a14] transition duration-500 hover:-translate-y-1 hover:border-white/20"
             >
               <a
-                href={project.repo}
+                href={project.live ?? project.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} — ${t('projects.code')}`}
+                aria-label={`${project.title} — ${t(project.live ? 'projects.live' : 'projects.code')}`}
                 className="relative block p-3 pb-0"
               >
                 <div className="overflow-hidden rounded-t-xl border border-b-0 border-white/[0.08]">
@@ -249,7 +262,7 @@ export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: 
                       alt={t(`projects.items.${project.key}.alt`)}
                       width={project.imageWidth}
                       height={project.imageHeight}
-                      sizes="(max-width: 768px) calc(100vw - 72px), (max-width: 1024px) 45vw, 360px"
+                      sizes="(max-width: 768px) calc(100vw - 72px), 540px"
                       className="h-full w-full object-cover object-left-top transition duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -274,15 +287,28 @@ export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: 
                   ))}
                 </div>
 
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[13px] font-medium text-white/60 transition hover:text-white"
-                >
-                  {t('projects.code')}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <div className="mt-auto flex flex-wrap gap-5 pt-6">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white transition hover:text-violet-200"
+                    >
+                      {t('projects.live')}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/60 transition hover:text-white"
+                  >
+                    {t('projects.code')}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </motion.article>
           ))}

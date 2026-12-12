@@ -126,6 +126,12 @@
     "live": "Live demo",
     "code": "Source code",
     "items": {
+      "kursylodz": {
+        "type": "Web app · live data",
+        "frame": "Kursy Łódź — live map",
+        "desc": "A Google Maps–style live map of Łódź trams and buses. Each of ~2,400 stops has a departure board that combines the official ZDiT timetable with real-time GTFS delays: vehicles that already passed are dropped, delays carry forward to later stops, and stale signals fall back to the schedule.",
+        "alt": "Kursy Łódź: city map with live vehicles and the departure board for the Piotrkowska Centrum stop"
+      },
       "plansal": {
         "type": "Full-stack · school app",
         "frame": "Plan Sal — Room 101",

@@ -126,6 +126,12 @@
     "live": "Wersja live",
     "code": "Kod źródłowy",
     "items": {
+      "kursylodz": {
+        "type": "Aplikacja web · dane na żywo",
+        "frame": "Kursy Łódź — mapa na żywo",
+        "desc": "Mapa tramwajów i autobusów w Łodzi na żywo, w stylu Google Maps. Każdy z ok. 2400 przystanków ma tablicę odjazdów, która łączy rozkład ZDiT z opóźnieniami z GTFS-Realtime: kursy, które minęły przystanek, znikają, opóźnienie przenosi się na kolejne przystanki, a stary sygnał wraca do rozkładu.",
+        "alt": "Kursy Łódź: mapa miasta z pojazdami na żywo i tablicą odjazdów przystanku Piotrkowska Centrum"
+      },
       "plansal": {
         "type": "Full-stack · aplikacja szkolna",
         "frame": "Plan Sal — Sala 101",
