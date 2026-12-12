@@ -6,9 +6,6 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Code2,
   Gauge,
   Globe2,
@@ -16,7 +13,6 @@ import {
   LayoutPanelTop,
   Mail,
   MapPin,
-  MonitorSmartphone,
   Palette,
   Rocket,
   ServerCog,
@@ -28,6 +24,7 @@ import { motion } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Optimize from './components/Optimize';
+import SelectedWork from './components/SelectedWork';
 import en from '../messages/en.json';
 import pl from '../messages/pl.json';
 import uk from '../messages/uk.json';
@@ -103,7 +100,6 @@ export default function Portfolio() {
   const currentLang = useSyncExternalStore(subscribeToLanguage, getSavedLanguage, getServerLanguage);
   const messages = allMessages[currentLang];
   const [isMobile, setIsMobile] = useState(false);
-  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
 
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 768px)');
@@ -143,9 +139,10 @@ export default function Portfolio() {
     isMobile
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay },
+          // Только лёгкий сдвиг без прозрачности: текст виден сразу (быстрее LCP)
+          initial: { y: 10 },
+          animate: { y: 0 },
+          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
 
   const viewFade = (delay = 0) =>
@@ -157,46 +154,6 @@ export default function Portfolio() {
           viewport: { once: true },
           transition: { duration: 0.5, delay },
         };
-
-  const projectShowcase = [
-    {
-      key: 'taskflow',
-      title: 'TaskFlow',
-      icon: CheckCircle2,
-      color: '#c4b5fd',
-      image: '/taskflow-dashboard.png',
-      visualHref: 'https://taskflow-dev.com',
-      visualLabel: t('projects.taskflow.visit'),
-      stack: ['Next.js 15', 'Express', 'Prisma', 'PostgreSQL', 'OpenAI / Groq'],
-      features: ['tasks', 'notes', 'ai'],
-    },
-    {
-      key: 'signalboard',
-      title: t('projects.signalboard.title'),
-      icon: Gauge,
-      color: '#67e8f9',
-      image: undefined,
-      visualHref: undefined,
-      visualLabel: undefined,
-      stack: ['Next.js', 'Node.js', 'Webhooks', 'PostgreSQL', 'AI workflows'],
-      features: ['pulse', 'briefing', 'decisions'],
-    },
-    {
-      key: 'portfolio',
-      title: t('projects.portfolio.title'),
-      icon: MonitorSmartphone,
-      color: '#f9a8d4',
-      image: '/portfolio-preview.png',
-      visualHref: '/',
-      visualLabel: t('projects.portfolio.visit'),
-      stack: ['Next.js', 'i18n', 'SEO', 'A11y', 'Framer Motion'],
-      features: ['design', 'performance', 'locales'],
-    },
-  ];
-  const activeProject = projectShowcase[activeProjectIndex] ?? projectShowcase[0];
-  const moveProject = (direction: -1 | 1) => {
-    setActiveProjectIndex((currentIndex) => (currentIndex + direction + projectShowcase.length) % projectShowcase.length);
-  };
 
   return (
     <main className="page-surface bg-[#08060d] text-white selection:bg-[#c084fc]/30">
@@ -212,24 +169,16 @@ export default function Portfolio() {
 
       {/* ==================== HERO ==================== */}
       <section className="relative flex min-h-[100dvh] items-center overflow-hidden">
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: `url('/hero.jpg')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
-        <div className="absolute inset-0 z-[1] bg-[#08060d]/92" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#08060d]/70 via-[#08060d]/35 to-[#08060d]" />
+        {/* Чистый фон: мягкий свет сверху и тонкая сетка, без растровой картинки */}
+        <div className="hero-backdrop absolute inset-0 z-0" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[#08060d]" />
 
         {/* Glow только desktop */}
         {!isMobile && (
           <>
-            <div className="pointer-events-none absolute top-[25%] left-1/2 z-[1] h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c084fc]/20 blur-[120px]" />
             <div className="pointer-events-none absolute top-[40%] left-1/2 z-[1] -translate-x-1/2 -translate-y-1/2">
-              <div className="h-[460px] w-[460px] rounded-full border border-[#c084fc]/15" />
-              <div className="absolute inset-[14%] rounded-full border border-[#c084fc]/10" />
+              <div className="h-[460px] w-[460px] rounded-full border border-[#c084fc]/10" />
+              <div className="absolute inset-[14%] rounded-full border border-[#c084fc]/[0.07]" />
             </div>
           </>
         )}
@@ -599,159 +548,7 @@ export default function Portfolio() {
       </section>
 
       {/* ==================== PROJECTS ==================== */}
-      <section id="projects" className="min-h-[80vh] scroll-mt-24 border-t border-white/10 py-24 md:py-32">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="mb-12 flex items-end justify-between">
-            <div>
-              <div className="mb-3 text-sm font-medium uppercase tracking-[3px] text-[#a855f7]">
-                {t('projects.title')}
-              </div>
-              <h2 className="text-4xl font-semibold tracking-tighter sm:text-5xl md:text-6xl">
-                {t('projects.heading')}
-              </h2>
-            </div>
-            <a
-              href="https://github.com/shiparezik"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden text-sm text-white/50 hover:text-[#a855f7] md:block"
-            >
-              {t('projects.viewAll')} →
-            </a>
-          </div>
-
-          <motion.article
-            key={activeProject.key}
-            initial={isMobile ? false : { opacity: 0, x: 14 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: isMobile ? 0 : 0.28, ease: 'easeOut' }}
-            className="group relative overflow-hidden rounded-[2rem] border border-violet-300/20 bg-[#0d0b17] p-1 shadow-[0_30px_90px_-45px_rgba(139,92,246,0.65)]"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(139,92,246,0.16),transparent_34%),radial-gradient(circle_at_90%_88%,rgba(34,211,238,0.1),transparent_28%)]" />
-            <div className="relative grid gap-8 rounded-[1.8rem] border border-white/[0.05] bg-[#0c0b14]/80 p-6 sm:p-8 lg:h-[716px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:p-10">
-              <div className="flex flex-col">
-                <div className="mb-7 flex items-center justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-violet-100 sm:text-[11px]">
-                    <Sparkles className="h-3.5 w-3.5 text-violet-300" />
-                    {t(`projects.${activeProject.key}.eyebrow`)}
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-[0.16em] text-white/35">0{activeProjectIndex + 1} / 0{projectShowcase.length}</span>
-                </div>
-
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05]" style={{ color: activeProject.color }}>
-                    <activeProject.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-3xl font-bold tracking-[-0.05em] text-white sm:text-4xl">{activeProject.title}</h3>
-                </div>
-
-                <p className="max-w-xl text-base leading-relaxed text-white/60 sm:text-[17px]">
-                  {t(`projects.${activeProject.key}.description`)}
-                </p>
-
-                <div className="my-7 grid gap-2.5">
-                  {activeProject.features.map((feature, index) => (
-                    <div key={feature} className="flex gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] px-4 py-3.5">
-                      <span className="pt-0.5 text-[10px] font-semibold tracking-[0.16em] text-violet-200/55">0{index + 1}</span>
-                      <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                        <p className="shrink-0 text-xs font-semibold text-white sm:min-w-40">{t(`projects.${activeProject.key}.features.${feature}.title`)}</p>
-                        <p className="text-[11px] leading-relaxed text-white/45">{t(`projects.${activeProject.key}.features.${feature}.desc`)}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-auto">
-                  <div className="flex flex-wrap gap-2">
-                    {activeProject.stack.map((tech) => (
-                      <span key={tech} className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-[11px] font-medium text-white/65">{tech}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative flex items-center">
-                <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-violet-400/10 blur-3xl" />
-                {activeProject.image ? (
-                  <div className="relative w-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#10111c] p-2 shadow-2xl shadow-indigo-950/50">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-[1.15rem]">
-                      <Image src={activeProject.image} alt={`${activeProject.title} preview`} fill sizes="(max-width: 1024px) calc(100vw - 64px), 48vw" quality={75} className="object-cover object-center" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080b13]/75 via-transparent to-transparent" />
-                      {activeProject.visualHref && activeProject.visualLabel && (
-                        <a
-                          href={activeProject.visualHref}
-                          target={activeProject.visualHref.startsWith('http') ? '_blank' : undefined}
-                          rel={activeProject.visualHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          aria-label={activeProject.visualLabel}
-                          className="group/preview absolute inset-0 z-10"
-                        >
-                          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-[#080b13]/85 px-3.5 py-2 text-[11px] font-semibold text-cyan-100 shadow-lg shadow-black/30 transition duration-300 group-hover/preview:-translate-y-1 group-hover/preview:border-cyan-200/55 group-hover/preview:bg-cyan-200/15">
-                            {activeProject.visualLabel}
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ) : activeProject.key === 'signalboard' ? (
-                  <div className="w-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#10111c] p-5 shadow-2xl shadow-indigo-950/50">
-                    <div className="mb-6 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                        <span className="text-[10px] font-semibold tracking-[0.16em] text-white/70">LIVE PRODUCT SIGNALS</span>
-                      </div>
-                      <Gauge className="h-5 w-5 text-cyan-200" />
-                    </div>
-                    <div className="mb-5 grid grid-cols-3 gap-2">
-                      {[['24', 'deploys'], ['99.9%', 'uptime'], ['12', 'signals']].map(([value, label]) => (
-                        <div key={label} className="rounded-xl border border-white/[0.08] bg-white/[0.035] p-3">
-                          <strong className="block text-sm text-white">{value}</strong>
-                          <span className="text-[9px] text-white/40">{label}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="space-y-2">
-                      {[
-                        ['Release #42', 'Healthy', '#86efac'],
-                        ['Checkout errors', 'Needs review', '#fcd34d'],
-                        ['Customer feedback', '12 new insights', '#67e8f9'],
-                      ].map(([title, status, color]) => (
-                        <div key={title} className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-3">
-                          <span className="text-xs font-medium text-white/75">{title}</span>
-                          <span className="flex items-center gap-1.5 text-[10px] text-white/45"><span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />{status}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex aspect-[16/9] w-full flex-col items-center justify-center rounded-[1.6rem] border border-white/10 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.14),transparent_52%)]">
-                    <activeProject.icon className="mb-4 h-14 w-14" style={{ color: activeProject.color }} />
-                    <span className="text-sm font-semibold text-white/70">{activeProject.title}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.article>
-
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => moveProject(-1)} aria-label={t('projects.carousel.previous')} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition hover:border-violet-300/40 hover:bg-violet-300/10 hover:text-white">
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button type="button" onClick={() => moveProject(1)} aria-label={t('projects.carousel.next')} className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition hover:border-violet-300/40 hover:bg-violet-300/10 hover:text-white">
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {projectShowcase.map((project, index) => (
-                <button key={project.key} type="button" onClick={() => setActiveProjectIndex(index)} className={`min-h-11 rounded-full border px-3 py-2 text-xs font-medium transition ${index === activeProjectIndex ? 'border-violet-300/35 bg-violet-300/10 text-violet-100' : 'border-white/10 bg-white/[0.03] text-white/45 hover:border-white/20 hover:text-white/75'}`}>
-                  0{index + 1} <span className="hidden sm:inline">{project.title}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <SelectedWork t={t} isMobile={isMobile} />
 
       {/* ==================== CONTACT ==================== */}
       <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-24 md:py-32">

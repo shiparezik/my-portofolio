@@ -29,7 +29,9 @@
     "nowDescription": "Skupiony workspace full-stack dla zadań, pomysłów i realnego postępu."
   },
   "location": "Polska",
-  "stack": { "label": "Główny stack" },
+  "stack": {
+    "label": "Główny stack"
+  },
   "openTo": "Otwarty na współpracę",
   "skills": {
     "title": "Kompetencje",
@@ -46,18 +48,36 @@
     "heading": "Od dobrego pomysłu do gotowego produktu.",
     "subtitle": "Przemyślany design, czysty kod i rozwiązanie gotowe do dalszego rozwoju.",
     "items": {
-      "frontend": { "title": "Frontend development", "desc": "Responsywne interfejsy React i Next.js z detalami, które sprawiają, że produkt wydaje się premium." },
-      "fullstack": { "title": "Aplikacje full-stack", "desc": "Kompletne produkty webowe z API, warstwą danych, uwierzytelnianiem i solidną podstawą." },
-      "uiux": { "title": "UI / UX design", "desc": "Czytelne ścieżki, dobra hierarchia wizualna i interfejsy, w których kolejny krok jest oczywisty." },
-      "performance": { "title": "Wydajność", "desc": "Szybsze ładowanie, lepsze Core Web Vitals i mniej przeszkód między użytkownikiem a treścią." },
-      "landing": { "title": "Landing pages", "desc": "Skupione, mocne strony, które szybko pokazują wartość i zostają w pamięci." },
-      "maintenance": { "title": "Rozwój produktu", "desc": "Pewne iteracje, poprawki i ulepszenia po starcie — nie tylko przekazanie projektu." }
+      "frontend": {
+        "title": "Frontend development",
+        "desc": "Responsywne interfejsy React i Next.js z detalami, które sprawiają, że produkt wydaje się premium."
+      },
+      "fullstack": {
+        "title": "Aplikacje full-stack",
+        "desc": "Kompletne produkty webowe z API, warstwą danych, uwierzytelnianiem i solidną podstawą."
+      },
+      "uiux": {
+        "title": "UI / UX design",
+        "desc": "Czytelne ścieżki, dobra hierarchia wizualna i interfejsy, w których kolejny krok jest oczywisty."
+      },
+      "performance": {
+        "title": "Wydajność",
+        "desc": "Szybsze ładowanie, lepsze Core Web Vitals i mniej przeszkód między użytkownikiem a treścią."
+      },
+      "landing": {
+        "title": "Landing pages",
+        "desc": "Skupione, mocne strony, które szybko pokazują wartość i zostają w pamięci."
+      },
+      "maintenance": {
+        "title": "Rozwój produktu",
+        "desc": "Pewne iteracje, poprawki i ulepszenia po starcie — nie tylko przekazanie projektu."
+      }
     }
   },
   "projects": {
     "title": "Wybrane realizacje",
     "heading": "Stworzone, żeby z nich korzystać.",
-    "subtitle": "Produkty na styku UX i inżynierii.",
+    "subtitle": "Prawdziwe produkty i narzędzia — każde z kodem źródłowym, testami i rzetelnym README.",
     "viewAll": "Zobacz profil GitHub",
     "taskflow": {
       "eyebrow": "Projekt full-stack",
@@ -71,42 +91,59 @@
         "workflow": "inteligentne procesy"
       },
       "features": {
-        "tasks": { "title": "Zadania i skupienie", "desc": "Priorytety, terminy, powtarzalność, podzadania, komentarze, widoki i focus timer." },
-        "notes": { "title": "Rozbudowane notatki", "desc": "Zapisuj pomysły z tagami, linkami, obrazami i cytatami; przypinaj je, komentuj lub wysyłaj do AI." },
-        "spaces": { "title": "Przestrzenie projektów", "desc": "Zagnieżdżone przestrzenie trzymają research, strony, foldery i linki w prawdziwym kontekście." },
-        "ai": { "title": "AI pod kontrolą", "desc": "Plany stają się edytowalnymi propozycjami zadań, a czat korzysta z wybranej przestrzeni." },
-        "security": { "title": "Bezpieczeństwo", "desc": "JWT i refresh cookies, chronione trasy, przepływy e-mail oraz Google / GitHub OAuth." },
-        "experience": { "title": "Dopracowane doświadczenie", "desc": "Responsywny UX na desktopie i telefonie, cztery języki, jasny/ciemny motyw i akcenty kolorystyczne." }
+        "tasks": {
+          "title": "Zadania i skupienie",
+          "desc": "Priorytety, terminy, powtarzalność, podzadania, komentarze, widoki i focus timer."
+        },
+        "notes": {
+          "title": "Rozbudowane notatki",
+          "desc": "Zapisuj pomysły z tagami, linkami, obrazami i cytatami; przypinaj je, komentuj lub wysyłaj do AI."
+        },
+        "spaces": {
+          "title": "Przestrzenie projektów",
+          "desc": "Zagnieżdżone przestrzenie trzymają research, strony, foldery i linki w prawdziwym kontekście."
+        },
+        "ai": {
+          "title": "AI pod kontrolą",
+          "desc": "Plany stają się edytowalnymi propozycjami zadań, a czat korzysta z wybranej przestrzeni."
+        },
+        "security": {
+          "title": "Bezpieczeństwo",
+          "desc": "JWT i refresh cookies, chronione trasy, przepływy e-mail oraz Google / GitHub OAuth."
+        },
+        "experience": {
+          "title": "Dopracowane doświadczenie",
+          "desc": "Responsywny UX na desktopie i telefonie, cztery języki, jasny/ciemny motyw i akcenty kolorystyczne."
+        }
       },
       "architecture": {
         "title": "Czytelna architektura produktu",
         "desc": "Osobny klient, API i warstwa danych — z uwzględnieniem realnych wymagań produkcyjnych."
-      }
+      },
+      "badge": "Działający produkt",
+      "alt": "Ekran logowania TaskFlow"
     },
-    "signalboard": {
-      "eyebrow": "Koncepcja na przyszłość · product intelligence",
-      "title": "Signalboard",
-      "description": "Centrum operacyjne produktu dla zespołów startupowych. Łączy zdrowie wdrożeń, feedback klientów, błędy i najważniejsze metryki w jednym widoku, a potem zamienia te sygnały w realne priorytety.",
-      "features": {
-        "pulse": { "title": "Puls produktu", "desc": "Wydania, zdrowie aplikacji i feedback w jednej warstwie sygnałów." },
-        "briefing": { "title": "Codzienny brief AI", "desc": "Krótkie wyjaśnienie, co się zmieniło i co wymaga uwagi." },
-        "decisions": { "title": "Decyzje do release’u", "desc": "Karty priorytetów łączą zmiany w kodzie, metryki i głos klientów." }
+    "live": "Wersja live",
+    "code": "Kod źródłowy",
+    "items": {
+      "plansal": {
+        "type": "Full-stack · aplikacja szkolna",
+        "frame": "Plan Sal — plan sali",
+        "alt": "Tygodniowy plan sali w Plan Sal",
+        "desc": "Plan sal lekcyjnych w dwóch etapach: aplikacja React z localStorage, a potem API Node.js z SQLite, kontrolą konfliktów, kodami QR i testami API."
+      },
+      "csvaudit": {
+        "type": "Python · narzędzie CLI",
+        "frame": "CSV Audit — raport.html",
+        "alt": "Raport jakości danych CSV Audit",
+        "desc": "Kontrola jakości plików CSV: błędy z numerami wierszy, precyzyjne obliczenia Decimal i raporty HTML + JSON offline. Bez zależności, 10 testów."
+      },
+      "assetdesk": {
+        "type": "Python · aplikacja desktopowa",
+        "frame": "IT AssetDesk",
+        "alt": "Okno ewidencji sprzętu IT AssetDesk",
+        "desc": "Ewidencja sprzętu IT offline w tkinter i SQLite: wyszukiwanie i filtry, alerty gwarancji, transakcyjna historia statusów i eksport CSV."
       }
-    },
-    "portfolio": {
-      "eyebrow": "Portfolio osobiste",
-      "title": "To portfolio",
-      "visit": "Otwórz portfolio",
-      "description": "Szybkie, dostępne portfolio w czterech językach — ze spójnym ciemnym systemem, lekkim ruchem i dbałością o Core Web Vitals.",
-      "features": {
-        "design": { "title": "System wizualny", "desc": "Czytelna hierarchia, mocny kontrast i skupiony ciemny motyw." },
-        "performance": { "title": "Zbudowane, by działać szybko", "desc": "Zoptymalizowane obrazy i ruch szanujący urządzenia mobilne." },
-        "locales": { "title": "Cztery języki", "desc": "Treści po angielsku, polsku, ukraińsku i rosyjsku." }
-      }
-    },
-    "carousel": {
-      "previous": "Poprzedni projekt",
-      "next": "Następny projekt"
     }
   },
   "contact": {
@@ -115,8 +152,7 @@
     "subtitle": "Opowiedz, co budujesz — zawsze chętnie porozmawiam o dobrym produkcie.",
     "emailBtn": "Napisz do mnie"
   },
-  "footer": "Zaprojektowane i zbudowane w Next.js, Framer Motion oraz z dbałością o detale"
-,
+  "footer": "Zaprojektowane i zbudowane w Next.js, Framer Motion oraz z dbałością o detale",
   "footerLinks": {
     "privacy": "Prywatność",
     "terms": "Warunki"
