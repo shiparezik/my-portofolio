@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
 });
 
+// Space Grotesk has no Cyrillic glyphs: UA/RU headings fall back to Inter (see globals.css).
 const grotesk = Space_Grotesk({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700"],
   variable: "--font-grotesk",
+});
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--font-orbitron",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${grotesk.variable} ${orbitron.variable} antialiased`}>
       <body className="bg-[#0a0a0f] text-white">{children}</body>
     </html>
   );

@@ -6,7 +6,7 @@
 
 Modern, fast and responsive personal portfolio built with **Next.js**, featuring smooth animations, multilingual support and a cyber-inspired UI.
 
-🌐 **Live Demo:** https://shiparezik.vercel.app
+🌐 **Live Demo:** https://www.shiparezikportfolio.com
 
 </div>
 
@@ -57,13 +57,13 @@ The website focuses on performance, clean architecture and user experience while
 
 ```text
 app/
-components/
+  components/
 messages/
 public/
 ```
 
-- **app/** — Pages and layouts
-- **components/** — Reusable UI components
+- **app/** — Pages, layout, SEO routes (sitemap, robots)
+- **app/components/** — Reusable UI components
 - **messages/** — Localization files
 - **public/** — Images, icons and static assets
 
@@ -74,7 +74,8 @@ public/
 Clone the repository:
 
 ```bash
-git clone https://github.com/shiparezik/shiparezik.git
+git clone https://github.com/shiparezik/my-portofolio.git
+cd my-portofolio
 ```
 
 Install dependencies:
@@ -125,7 +126,7 @@ The application is deployed using **Vercel**.
 
 Live version:
 
-**https://shiparezik.vercel.app**
+**https://www.shiparezikportfolio.com**
 
 ---
 
@@ -139,7 +140,7 @@ This project is available for educational and portfolio purposes.
 
 ### Built with ❤️ by shiparezik
 
-🌐 https://shiparezik.vercel.app
+🌐 https://www.shiparezikportfolio.com
 
 ⭐ If you like this project, consider giving it a star.
 

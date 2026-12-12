@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -28,9 +28,40 @@ import { motion } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Optimize from './components/Optimize';
+import en from '../messages/en.json';
+import pl from '../messages/pl.json';
+import uk from '../messages/uk.json';
+import ru from '../messages/ru.json';
 
 type Language = 'en' | 'pl' | 'uk' | 'ru';
 type MessageTree = { [key: string]: string | MessageTree };
+
+// Все переводы подключены статически: сервер сразу отдаёт готовый HTML
+// (английский по умолчанию), без экрана «Loading...».
+const allMessages: Record<Language, MessageTree> = { en, pl, uk, ru };
+
+const LANG_STORAGE_KEY = 'preferredLang';
+const LANG_CHANGE_EVENT = 'preferred-lang-change';
+
+const isLanguage = (value: string | null): value is Language =>
+  value === 'en' || value === 'pl' || value === 'uk' || value === 'ru';
+
+const subscribeToLanguage = (onChange: () => void) => {
+  window.addEventListener('storage', onChange);
+  window.addEventListener(LANG_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', onChange);
+    window.removeEventListener(LANG_CHANGE_EVENT, onChange);
+  };
+};
+
+const getSavedLanguage = (): Language => {
+  const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+  return isLanguage(saved) ? saved : 'en';
+};
+
+// На сервере и при гидрации всегда 'en', поэтому разметка совпадает.
+const getServerLanguage = (): Language => 'en';
 
 const languageFlags: Record<string, string> = {
   en: 'EN',
@@ -69,12 +100,8 @@ const socialLinks = [
 ];
 
 export default function Portfolio() {
-  const [currentLang, setCurrentLang] = useState<Language>(() => {
-    if (typeof window === 'undefined') return 'en';
-    const saved = window.localStorage.getItem('preferredLang');
-    return saved === 'en' || saved === 'pl' || saved === 'uk' || saved === 'ru' ? saved : 'en';
-  });
-  const [messages, setMessages] = useState<MessageTree | null>(null);
+  const currentLang = useSyncExternalStore(subscribeToLanguage, getSavedLanguage, getServerLanguage);
+  const messages = allMessages[currentLang];
   const [isMobile, setIsMobile] = useState(false);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
 
@@ -87,20 +114,10 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const loadMessages = async () => {
-      try {
-        const data = await import(`../messages/${currentLang}.json`);
-        setMessages((data.default || data) as MessageTree);
-      } catch {
-        const fallback = await import(`../messages/en.json`);
-        setMessages((fallback.default || fallback) as MessageTree);
-      }
-    };
-    loadMessages();
+    document.documentElement.lang = currentLang;
   }, [currentLang]);
 
   const t = (key: string) => {
-    if (!messages) return key;
     const keys = key.split('.');
     let result: string | MessageTree | undefined = messages;
     for (const k of keys) {
@@ -111,8 +128,8 @@ export default function Portfolio() {
   };
 
   const changeLanguage = (lang: Language) => {
-    setCurrentLang(lang);
-    localStorage.setItem('preferredLang', lang);
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+    window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
   };
 
   const scrollToSection = (id: string) => {
@@ -140,14 +157,6 @@ export default function Portfolio() {
           viewport: { once: true },
           transition: { duration: 0.5, delay },
         };
-
-  if (!messages) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0f] text-white">
-        Loading...
-      </div>
-    );
-  }
 
   const projectShowcase = [
     {

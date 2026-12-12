@@ -49,8 +49,13 @@ body::before {
 
 h1,
 h2 {
-  font-family: var(--font-grotesk), system-ui, sans-serif;
+  /* Inter covers Cyrillic glyphs that Space Grotesk lacks (UA/RU). */
+  font-family: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
   font-feature-settings: 'tnum', 'ss01';
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron), var(--font-grotesk), system-ui, sans-serif;
 }
 
 a,
