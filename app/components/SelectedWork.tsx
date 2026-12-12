@@ -114,15 +114,14 @@ function LinkButton({
 }
 
 export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: boolean }) {
-  const reveal = (delay = 0) =>
-    isMobile
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: '-60px' },
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  // Same props shape on every device: swapping them after hydration
+  // (when isMobile flips) would leave elements stuck at opacity 0.
+  const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: isMobile ? 0.3 : 0.6, delay: isMobile ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
     <section id="projects" className="relative scroll-mt-24 border-t border-white/10 py-24 md:py-32">
@@ -232,7 +231,7 @@ export default function SelectedWork({ t, isMobile }: { t: Translate; isMobile: 
           {projects.map((project, index) => (
             <motion.article
               key={project.key}
-              {...reveal(isMobile ? 0 : 0.06 * (index + 1))}
+              {...reveal(0.06 * (index + 1))}
               className="group flex flex-col overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0c0a14] transition duration-500 hover:-translate-y-1 hover:border-white/20"
             >
               <a

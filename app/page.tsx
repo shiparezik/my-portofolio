@@ -135,25 +135,22 @@ export default function Portfolio() {
   };
 
   // Лёгкие анимации
-  const fadeUp = (delay = 0) =>
-    isMobile
-      ? {}
-      : {
-          // Только лёгкий сдвиг без прозрачности: текст виден сразу (быстрее LCP)
-          initial: { y: 10 },
-          animate: { y: 0 },
-          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  // Одинаковая структура пропсов на сервере и на телефоне: если убрать
+  // анимацию после гидрации (когда isMobile станет true), элементы
+  // навсегда останутся в начальном состоянии. На мобильных анимация просто быстрее.
+  // В hero только лёгкий сдвиг без прозрачности: текст виден сразу (быстрее LCP).
+  const fadeUp = (delay = 0) => ({
+    initial: { y: 10 },
+    animate: { y: 0 },
+    transition: { duration: isMobile ? 0.2 : 0.7, delay: isMobile ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
-  const viewFade = (delay = 0) =>
-    isMobile
-      ? { viewport: { once: true } }
-      : {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.5, delay },
-        };
+  const viewFade = (delay = 0) => ({
+    initial: { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: isMobile ? 0.3 : 0.5, delay: isMobile ? 0 : delay },
+  });
 
   return (
     <main className="page-surface bg-[#08060d] text-white selection:bg-[#c084fc]/30">
