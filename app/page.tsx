@@ -139,24 +139,21 @@ export default function Portfolio() {
   };
 
   // Лёгкие анимации
-  const fadeUp = (delay = 0) =>
-    isMobile
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay },
-        };
+  // Одинаковая структура пропсов на сервере и на телефоне: если убрать
+  // whileInView после гидрации (когда isMobile станет true), элементы
+  // навсегда останутся с opacity 0. На мобильных анимация просто быстрее.
+  const fadeUp = (delay = 0) => ({
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: isMobile ? 0.2 : 0.55, delay: isMobile ? 0 : delay },
+  });
 
-  const viewFade = (delay = 0) =>
-    isMobile
-      ? { viewport: { once: true } }
-      : {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { duration: 0.5, delay },
-        };
+  const viewFade = (delay = 0) => ({
+    initial: { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: isMobile ? 0.3 : 0.5, delay: isMobile ? 0 : delay },
+  });
 
   const projectShowcase = [
     {
